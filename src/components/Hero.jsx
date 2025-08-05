@@ -1,8 +1,8 @@
 import PlusIcon from "../assets/Icon.svg"
 import RemoveIcon from "../assets/remove-icon.svg"
 import StarIcon from "../assets/star-icon.png"
-import LoadingAnimation from "../assets/tube-spinner.svg"
 import { useState } from "react"
+import LoadingAnimation from "../assets/tube-spinner.svg"
 function Hero(props) {
     const [watchlistData, setWatchlistData ]= useState(JSON.parse(localStorage.getItem("movies")) ? JSON.parse(localStorage.getItem("movies")) : [])
 
@@ -74,13 +74,11 @@ function Hero(props) {
         )
     })
 }
-    return (
-        <>
-             {props.isLoading && <div className=" flex items-center justify-center" aria-live="polite" role="status">
+    return (<>
+            {props.isLoading ? <div className=" flex items-center justify-center" aria-live="polite" role="status">
                             <img className="w-100 mx-auto" src={LoadingAnimation} alt="Loading..." />
-                        </div>}
-            <main className="flex flex-col gap-7 px-4 py-10">{moviePostsArr}</main>
-        </>
+                        </div> : <main className="flex flex-col gap-7 px-4 py-10">{moviePostsArr}</main>}
+            </>
     )
 }
 

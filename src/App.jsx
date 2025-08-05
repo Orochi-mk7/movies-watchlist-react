@@ -32,7 +32,7 @@ useEffect(()=> {
 
  async function handleSearch(search) {
     try {
-      const res = await fetch(`http://www.omdbapi.com/?i=tt3896198&apikey=729e5f49&s=${search}`);
+      const res = await fetch(`https://www.omdbapi.com/?i=tt3896198&apikey=729e5f49&s=${search}`);
       const data = await res.json()
       data.Search ? getDetailedinfo(data.Search) : (setIsLoading(false), alert('unable to find data'))
     }
@@ -48,7 +48,7 @@ async function getDetailedinfo(items) {
   try {
       const fetchDetails = items.map(async (element) => {
       let title = element.Title ? element.Title : element
-      const res = await fetch(`http://www.omdbapi.com/?i=tt3896198&apikey=729e5f49&t=${title}`);
+      const res = await fetch(`https://www.omdbapi.com/?i=tt3896198&apikey=729e5f49&t=${title}`);
       const data = await res.json();
   
 
